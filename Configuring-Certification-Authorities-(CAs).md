@@ -94,8 +94,8 @@ For the most part, the storage is used by the database which contains the blockc
 
 This section discusses common issues than might occur while running a node.
 
-1. Misconfiguration
+### 1. Misconfiguration of a CA's Node
 
-* Problem
-* Cause
-* Solution
+* **Problem**: After a change in the configuration of allowed CAs, the node suddenly stops generating new blocks even though it is online.
+* **Cause**: The associated configuration in the peers is different, therefore the node gets stuck in an infinite loop trying to successfully synchronize with its peers. Note that in this case a fork is not possible.
+* **Solution**: Fix the configuration of allowed CAs to match that of its peers.

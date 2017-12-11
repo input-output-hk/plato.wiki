@@ -80,6 +80,12 @@ params: [
 
 1. `Boolean`, an indication that the account was successfully unlocked.
 
+In order to make things easier, a script is available to perform this task. The following is an example of its use:
+```
+unlockMinerAccount.sh http://127.0.0.1:8546 edde8656c35fcb7126c61fc6e2673734425a72bf
+```
+Upon execution, the passphrase associated to the account will be prompted.
+
 ## Storage Requirements
 
 For the most part, the storage is used by the database which contains the blockchain. Therefore, the amount of disk space required directly depends on the number of blocks generated during the running of the network. As a rough estimate, a blockchain comprised by 5 million blocks requires approximately 150 GB of disk storage per node. So, for example, if one block is generated per slot and the slot duration is 15 seconds, then 150 GB of disk storage would suffice for running a node during ~2.5 years.

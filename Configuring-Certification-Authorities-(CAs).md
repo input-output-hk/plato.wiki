@@ -58,38 +58,6 @@ which is equal to 345601. Therefore, all nodes in the network (including Univers
 ```
 As explained previously, all nodes in the network should be restarted after performing this configuration change.
 
-## Unlocking CA accounts
-
-Currently, when a new account is created, it's locked by default. Whenever an existing account is unlocked, it's unlocked for a specific amount of time (or even forever), being 300 seconds the default value. However, **for mining purposes only** we would expect the account to be permanently unlocked. Using the current `personal_unlockAccount` JSON-RPC method with an unlock duration of zero would unlock the account for other purposes besides mining, thus compromising security. Therefore, a new JSON-RPC method is added to unlock an account only for mining purposes, whose specification is shown below:
-
-**personal_unlockMinerAccount**
-
-Unlocks the given account only for mining purposes.
-
-*Parameters*:
-
-1. `Address`: Address of the account to be unlocked.
-2. `Passphrase`: Passphrase of the account to be unlocked.
-```
-params: [
-   '2eF08cE2429d83cd07801d482097a85ab0c89B6D',
-   '1234'
-]
-```
-*Returns*:
-
-1. `Boolean`, an indication that the account was successfully unlocked.
-
-In order to make things easier, a script is available to perform this task. The following is an example of its use:
-```
-unlockMinerAccount.sh http://127.0.0.1:8546 edde8656c35fcb7126c61fc6e2673734425a72bf
-```
-Upon execution, the passphrase associated to the account will be prompted.
-
-## Storage Requirements
-
-For the most part, the storage is used by the database which contains the blockchain. Therefore, the amount of disk space required directly depends on the number of blocks generated during the running of the network. As a rough estimate, a blockchain comprised by 5 million blocks requires approximately 150 GB of disk storage per node. So, for example, if one block is generated per slot and the slot duration is 15 seconds, then 150 GB of disk storage would suffice for running a node during ~2.5 years.
-
 ## Troubleshooting Guide
 
 This section discusses common issues than might occur while running a node.

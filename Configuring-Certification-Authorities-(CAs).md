@@ -57,13 +57,3 @@ which is equal to 345601. Therefore, all nodes in the network (including Univers
 345601: ["2eF08cE2429d83cd07801d482097a85ab0c89B6D", ... here follows the list of the current CA addresses]
 ```
 As explained previously, all nodes in the network should be restarted after performing this configuration change.
-
-## Troubleshooting Guide
-
-This section discusses common issues than might occur while running a node.
-
-### 1. Misconfiguration of a CA's Node
-
-* **Problem**: After a change in the configuration of allowed CAs, the node suddenly stops generating new blocks or generates them at a very low rate (even though the node is online) and fails to synchronize with the rest of the network.
-* **Cause**: The associated configuration in the peers is different, therefore the node gets stuck in an infinite loop trying to successfully synchronize with its peers. Note that in this case a fork is not possible.
-* **Solution**: Fix the configuration of allowed CAs to match that of its peers.

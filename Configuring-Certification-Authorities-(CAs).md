@@ -4,7 +4,7 @@ Time in the Cardano Enterprise client is divided into slots of equal length, bei
 
 ## Configuring initial CAs
 
-The client can be configured with the addresses of the wallets that should be allowed to mine, for example for allowing addresses _edde8656c35fcb7126c61fc6e2673734425a72bf_ and _240653414e3d40764a0fc75af372bb6458f8600a_ to mine from the start, the client should be configured as follows:
+The client can be configured with the addresses of the wallets that should be allowed to mine, for example for allowing addresses _0xedde8656c35fcb7126c61fc6e2673734425a72bf_ and _0x240653414e3d40764a0fc75af372bb6458f8600a_ to mine from the start, the client should be configured as follows:
 
 ```
 mantis.ouroboros.slot-minerStakeHolders-mapping =
@@ -17,7 +17,7 @@ This means that from slot 1 onwards, the list of CAs allowed to mine will only b
 
 ## Changing the allowed CAs
 
-If it's desired to add or remove addresses from the allowed CAs, it can be done by selecting a **future slot number** as the starting point from which only the new set of addresses will be allowed to mine. For example, if from slot 20 onwards we want to remove the permission to mine to _240653414e3d40764a0fc75af372bb6458f8600a_, the configuration has to be changed as follows:
+If it's desired to add or remove addresses from the allowed CAs, it can be done by selecting a **future slot number** as the starting point from which only the new set of addresses will be allowed to mine. For example, if from slot 20 onwards we want to remove the permission to mine to _0x240653414e3d40764a0fc75af372bb6458f8600a_, the configuration has to be changed as follows:
 
 ```
 mantis.ouroboros.slot-minerStakeHolders-mapping =
@@ -48,7 +48,7 @@ expected_slot = (expected_timestamp - slot1StartingTime) / slotDuration + 1
 
 ### An example
 
-Say that University XYZ wants to join the network on 2018/01/10 (Unix timestamp 1515542400) using a miner account with address 2eF08cE2429d83cd07801d482097a85ab0c89B6D. Also, assume that the system starting time (i.e. the value of the`unixTimestamp` field in the genesis block) is 2017/12/01 (Unix timestamp 1512086400) and that the slot duration is 10 seconds. Thus, the slot number at which University XYZ should join the network and start mining is calculated as follows:
+Say that University XYZ wants to join the network on 2018/01/10 (Unix timestamp 1515542400) using a miner account with address 0x2eF08cE2429d83cd07801d482097a85ab0c89B6D. Also, assume that the system starting time (i.e. the value of the`unixTimestamp` field in the genesis block) is 2017/12/01 (Unix timestamp 1512086400) and that the slot duration is 10 seconds. Thus, the slot number at which University XYZ should join the network and start mining is calculated as follows:
 ```
 (1515542400 - 1512086400) / 10 + 1
 ```
